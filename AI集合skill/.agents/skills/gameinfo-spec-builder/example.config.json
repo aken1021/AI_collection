@@ -1,0 +1,89 @@
+{
+  "_說明": "狂野邊境(1028) 的實際 config，當範本用。放的都是『規格書 INFO 分頁沒有』的東西。欄位意義見 RULES.md。",
+
+  "idPrefix": "wf",
+
+  "meta": {
+    "id": "1028",
+    "code": ""
+  },
+  "_meta備註": "code=遊戲代號(例 AR2)，規格書通常沒給 -> 留空，交使用者跟平台配號的人要。id 常在規格書分頁名裡(1028_狂野邊境規格書…)。",
+
+  "logo": {
+    "default": { "fileName": "", "subDir": "", "hasRealFile": false },
+    "zh": null,
+    "vi": null
+  },
+  "_logo備註": "慣例檔名 logoEn / logoCh / logoVi，放 images 根層(subDir 空字串)。規格書沒指定就留空，別沿用上一款遊戲的。",
+
+  "symbols": [
+    { "key": "M1",      "name": "女性警長",   "oddsIndex": "1",  "displayType": "PLAIN", "paying": true },
+    { "key": "M2",      "name": "蒙面男匪徒", "oddsIndex": "2",  "displayType": "PLAIN", "paying": true },
+    { "key": "M3",      "name": "手槍",      "oddsIndex": "3",  "displayType": "PLAIN", "paying": true },
+    { "key": "M4",      "name": "酒壺/酒瓶",  "oddsIndex": "4",  "displayType": "PLAIN", "paying": true },
+    { "key": "M5",      "name": "長鞭",      "oddsIndex": "9",  "displayType": "PLAIN", "paying": true, "idPlaceholder": true },
+    { "key": "M6",      "name": "子彈",      "oddsIndex": "11", "displayType": "PLAIN", "paying": true, "idPlaceholder": true },
+    { "key": "LA",      "name": "A",        "oddsIndex": "5",  "displayType": "PLAIN", "paying": true },
+    { "key": "LK",      "name": "K",        "oddsIndex": "6",  "displayType": "PLAIN", "paying": true },
+    { "key": "LQ",      "name": "Q",        "oddsIndex": "7",  "displayType": "PLAIN", "paying": true },
+    { "key": "LJ",      "name": "J",        "oddsIndex": "8",  "displayType": "PLAIN", "paying": true },
+    { "key": "SCATTER", "name": "Scatter",  "oddsIndex": "10", "displayType": "PLAIN", "paying": false },
+    { "key": "WILD",    "name": "Wild",     "oddsIndex": "0",  "displayType": "PLAIN", "paying": false },
+    { "key": "BUY",     "name": "Buy 按鈕",  "oddsIndex": "",   "displayType": "PLAIN", "paying": false }
+  ],
+  "_symbols備註": [
+    "來源：規格書『圖騰設計』分頁（圖騰/ID/面積 欄）。",
+    "displayType 依『面積』欄：1x1 -> PLAIN、稍大 -> NOR、長條(直式 Wild) -> LG。",
+    "paying=false 的不列進賠付表：SCATTER(規格書 rule10-5 說不參與 Ways 贏分)、WILD(替代用)、BUY(介面鈕)。",
+    "BUY 要留著 —— 文案 rule8-1 寫『點擊@BUY按鈕』，沒登記工具會報『用到 @BUY 但符號表沒登記』。",
+    "idPlaceholder=true 表示規格書的 ID 欄是空的、這裡填的是佔位值。oddsIndex 是正式資料(會寫進 OddsInfoManager.tsx)，猜錯會賠錯 -> 產出時會自動提醒問企劃。"
+  ],
+
+  "tiers": [
+    { "label": "6X", "oddsSlot": 5 },
+    { "label": "5X", "oddsSlot": 4 },
+    { "label": "4X", "oddsSlot": 3 },
+    { "label": "3X", "oddsSlot": 2 }
+  ],
+  "_tiers備註": "狂野是 6 軸 3,600 Ways、最少連 3 軸 -> 6X/5X/4X/3X。oddsSlot 慣例 = 連線數-1(oddsInfo 陣列索引)。檔位數不固定，3/4/5 檔都行。",
+
+  "toggles": {
+    "showBtnInfo": true,
+    "showBetInfo": true,
+    "showAutoBtn": true,
+    "showTurboBtn": true,
+    "useTurboPhase": false,
+    "hasBuyBonus": true
+  },
+  "_toggles備註": "上線由平台同名欄位決定，這裡只影響預覽。但 hasBuyBonus 會連動 visibleWhen 段落在預覽中是否出現，要設對。useTurboPhase=false 因為規格書的 turbo-info 只有單段 Turbo。",
+
+  "commonTextsNull": ["rtp2Label", "superTurboInfo"],
+  "_commonTextsNull備註": "規格書沒有的項目要明確設 null(不是空字串)。狂野只有一檔 Buy Bonus -> 沒有 rtp2Label(Super Buy bonus)；沒有超加速 -> 沒有 superTurboInfo。",
+
+  "boxStyle": "no-border",
+  "paytableSectionCht": "賠付表",
+  "buyBonusSectionEn": "buy bonus",
+  "dropTbdRules": true,
+  "pinKeys": false,
+  "_行為開關備註": [
+    "paytableSectionCht：哪一段的繁中標題要接賠付表(設 appendPaytable)。",
+    "buyBonusSectionEn：哪一段的英文標題要設 visibleWhen=hasBuyBonus。",
+    "dropTbdRules：內容還是 {TBD} 的規則整條刪掉(否則玩家會看到 {TBD})，刪了什麼會列在報告裡。",
+    "pinKeys：把 i18n key 釘進 I18nText.key。若 Book1.xlsx 已送翻譯，設 true 比較安全(搬段落不會錯位)。"
+  ],
+
+  "devPreview": {
+    "infoMaxPayout": 100000,
+    "infoMaxWinOdds": 1024,
+    "infoMinBet": 50,
+    "infoMaxBet": 5000,
+    "rtp": "96.00",
+    "extraInfo": { "bet_level": [], "Rtp1": 96.0 },
+    "buyBonusDataList": [ { "BetList": [ { "CostMulti": 100 } ], "Rtp": 96.0 } ]
+  },
+  "_devPreview備註": [
+    "全部是預覽假數字 —— 工具說明頁自己寫『預覽數值填錯也不影響上線』，正式值由平台 postMessage('GetLicenseSetting') 灌入。",
+    "但要填到能看出版面：extraInfo.Rtp1 有值才會顯示 extraBetRtpLabel 那一行；buyBonusDataList[0]/[1] 對應 rtp1Label/rtp2Label。",
+    "oddsInfo 不填的話 spec_gen.py 會自動產(key 涵蓋所有 entries[].oddsIndex、長度蓋到最大 oddsSlot)。"
+  ]
+}

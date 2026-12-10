@@ -1,0 +1,7 @@
+{
+  "source_prefab_md5": "9d6a85a4f6a5dcfefd49d9c8d2460db2",
+  "slotcommon_commit": "914e80796036d929aba575b9dcb061cba7a7b57b",
+  "seeded_from": "G:\\Project\\Macross\\Git\\Slot_Client_XBombFiesta\\assets\\Temp\\SlotUI.prefab",
+  "objects": 1634,
+  "note": "原樣板 seed 自 SlotCommon 5b720e29；SlotCommon 升到 914e8079 後，展開的 SpinButtonLoader class id 與 CompPrefabInfo.fileId 已就地對齊到新版（其餘 override localID 59/59 相容，故未重拖）。下次 SlotCommon 再升版仍請照 README 重拖。"
+}

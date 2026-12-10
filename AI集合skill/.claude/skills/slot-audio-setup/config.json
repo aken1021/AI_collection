@@ -1,0 +1,4 @@
+{
+  "audio_source": "../Slot_Audio/{game}",
+  "_why": "音效師交付的原檔與規格表放專案外共用，每個 Slot_Client_* 專案都在同一層，所以 ../Slot_Audio/<GameName> 一套樣板就能用。{game}=GameName（從 Scene_G####_<GameName>.scene 推）、{code}=G####、{root}=專案根。個別專案要放別處就寫 audio_data/audio_source.json 或設環境變數 SLOT_AUDIO_SOURCE。"
+}

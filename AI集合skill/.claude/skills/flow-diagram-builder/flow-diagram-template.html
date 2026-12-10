@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>程式流程圖範本（可編輯）</title>
+<style>
+  :root{
+    --ext-bd:#6b7280; --ext-bg:#f3f4f6;
+    --com-bd:#2563eb; --com-bg:#eff6ff;
+    --slot-bd:#7c3aed; --slot-bg:#f5f3ff;
+    --game-bd:#059669; --game-bg:#ecfdf5;
+    --sel:#f59e0b;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",sans-serif;color:#1e293b;background:#f8fafc;}
+  header{position:sticky;top:0;z-index:50;background:#0f172a;color:#fff;padding:10px 16px;box-shadow:0 2px 8px rgba(0,0,0,.2);}
+  header h1{margin:0 0 8px;font-size:16px;font-weight:600;}
+  .toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .toolbar button,.toolbar select{font-size:13px;padding:5px 10px;border-radius:7px;border:1px solid #334155;background:#1e293b;color:#e2e8f0;cursor:pointer;}
+  .toolbar button:hover{background:#334155;}
+  .toolbar button.on{background:var(--sel);color:#0f172a;border-color:var(--sel);font-weight:600;}
+  .toolbar .sep{width:1px;height:22px;background:#334155;margin:0 4px;}
+  .toolbar .tip{font-size:12px;color:#94a3b8;margin-left:auto;}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;padding:8px 16px;background:#fff;border-bottom:1px solid #e2e8f0;font-size:12.5px;}
+  .legend span{display:inline-flex;align-items:center;gap:6px;}
+  .chip{width:16px;height:16px;border-radius:4px;border:2px solid;}
+  .chip.ext{border-color:var(--ext-bd);background:var(--ext-bg);}
+  .chip.com{border-color:var(--com-bd);background:var(--com-bg);}
+  .chip.slot{border-color:var(--slot-bd);background:var(--slot-bg);}
+  .chip.game{border-color:var(--game-bd);background:var(--game-bg);}
+  .line-chip{display:inline-block;width:22px;height:0;border-top:3px solid #94a3b8;vertical-align:middle;}
+  .line-chip.dash{border-top-style:dashed;}
+  details{background:#fff;border-bottom:1px solid #e2e8f0;padding:8px 16px;font-size:13px;line-height:1.7;}
+  details summary{cursor:pointer;font-weight:600;color:#0f172a;}
+  details code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12px;}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px 0;background:#fff;border-bottom:1px solid #e2e8f0;}
+  .tabs button{padding:6px 14px;border-radius:8px 8px 0 0;border:1px solid #e2e8f0;border-bottom:none;background:#f1f5f9;cursor:pointer;font-size:13px;font-weight:600;color:#475569;}
+  .tabs button.active{background:#0f172a;color:#fff;border-color:#0f172a;}
+  #diagramDesc{padding:6px 16px;background:#fff;border-bottom:1px solid #e2e8f0;font-size:12px;color:#475569;line-height:1.5;}
+  #canvasWrap{overflow:auto;height:calc(100vh - 282px);background:#f8fafc;}
+  #world{position:relative;width:1620px;height:1160px;
+    background-image:linear-gradient(#eef2f7 1px,transparent 1px),linear-gradient(90deg,#eef2f7 1px,transparent 1px);
+    background-size:24px 24px;}
+  #edges,#labels,#nodes{position:absolute;inset:0;pointer-events:none;}
+  .edge{stroke-width:2;fill:none;}
+  .edge.dashed{stroke-dasharray:6 5;}
+  .elabel{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;cursor:pointer;
+    background:#fff;border:1px solid #e2e8f0;border-radius:6px;padding:1px 6px;font-size:11px;
+    color:#475569;max-width:170px;text-align:center;line-height:1.25;white-space:normal;}
+  .elabel.sel{border-color:var(--sel);color:#0f172a;box-shadow:0 0 0 2px rgba(245,158,11,.3);}
+  .node{position:absolute;width:212px;pointer-events:auto;cursor:grab;user-select:none;
+    border:2px solid #94a3b8;border-radius:11px;padding:9px 11px;background:#fff;
+    box-shadow:0 2px 6px rgba(15,23,42,.08);}
+  .node:active{cursor:grabbing;}
+  .node .t{font-size:13px;font-weight:700;line-height:1.3;}
+  .node .s{font-size:11px;color:#64748b;margin-top:3px;line-height:1.3;}
+  .node [contenteditable="true"]{outline:2px solid var(--sel);border-radius:4px;cursor:text;}
+  .node.sel{box-shadow:0 0 0 3px var(--sel),0 2px 6px rgba(15,23,42,.15);}
+  .layer-external{border-color:var(--ext-bd);background:var(--ext-bg);}
+  .layer-common{border-color:var(--com-bd);background:var(--com-bg);}
+  .layer-slot{border-color:var(--slot-bd);background:var(--slot-bg);}
+  .layer-game{border-color:var(--game-bd);background:var(--game-bg);}
+  #jsonPanel{display:none;position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.5);
+    align-items:center;justify-content:center;}
+  #jsonPanel.show{display:flex;}
+  #jsonPanel .box{background:#fff;border-radius:12px;padding:16px;width:min(760px,92vw);max-height:84vh;display:flex;flex-direction:column;gap:10px;}
+  #jsonPanel textarea{flex:1;min-height:300px;font-family:Consolas,monospace;font-size:12px;border:1px solid #cbd5e1;border-radius:8px;padding:10px;}
+  #jsonPanel .row{display:flex;gap:8px;justify-content:flex-end;}
+  #jsonPanel button{padding:6px 14px;border-radius:7px;border:1px solid #cbd5e1;background:#f1f5f9;cursor:pointer;font-size:13px;}
+  #jsonPanel button.primary{background:#0f172a;color:#fff;border-color:#0f172a;}
+</style>
+</head>
+<body>
+<header>
+  <h1>📊 程式流程圖範本（可編輯 · 彩色分層）</h1>
+  <div class="toolbar">
+    <button id="btnAdd">➕ 新增節點</button>
+    <select id="layerSel" title="新節點顏色 / 改選取節點的層級">
+      <option value="game">綠｜你的程式 / 可改</option>
+      <option value="slot">紫｜框架 / 核心</option>
+      <option value="common">藍｜工具 / 基礎設施</option>
+      <option value="external">灰｜外部 / 註記</option>
+    </select>
+    <button id="btnDel">🗑️ 刪除選取</button>
+    <button id="btnConnect">🔗 連線模式</button>
+    <select id="edgeColorSel" title="改選取箭頭的顏色（先點一條箭頭的文字）">
+      <option value="">線色：預設灰</option>
+      <option value="#ea580c">線色：橙（請求/送出）</option>
+      <option value="#2563eb">線色：藍（資料/回應）</option>
+      <option value="#7c3aed">線色：紫（框架驅動）</option>
+      <option value="#059669">線色：綠（主流程 / 邏輯）</option>
+      <option value="#dc2626">線色：紅（警示）</option>
+      <option value="#64748b">線色：深灰</option>
+    </select>
+    <button id="btnDash">┄ 虛線切換</button>
+    <span class="sep"></span>
+    <button id="btnJson">⬇️ 匯出 / 匯入 JSON</button>
+    <button id="btnHtml">📄 下載可編輯 HTML</button>
+    <button id="btnReset">♻️ 重設</button>
+    <span class="tip">拖曳=移動 · 雙擊文字=修改 · 單擊=選取</span>
+  </div>
+</header>
+
+<div class="legend">
+  <span><span class="chip game"></span><b>綠 = 你的主程式碼 / 可改區</b></span>
+  <span><span class="chip slot"></span><b>紫 = 框架 / 核心依賴</b></span>
+  <span><span class="chip com"></span><b>藍 = 工具 / 基礎設施</b></span>
+  <span><span class="chip ext"></span><b>灰 = 外部（使用者 / 伺服器 / 第三方）/ 註記</b></span>
+</div>
+
+<div class="legend">
+  <span style="font-weight:700;color:#0f172a;">線段顏色：</span>
+  <span><span class="line-chip" style="border-top-color:#ea580c"></span>玩家請求</span>
+  <span><span class="line-chip" style="border-top-color:#2563eb"></span>伺服器回應 / 資料流入</span>
+  <span><span class="line-chip" style="border-top-color:#7c3aed"></span>框架引擎驅動</span>
+  <span><span class="line-chip" style="border-top-color:#059669"></span>遊戲端邏輯</span>
+  <span><span class="line-chip dash"></span>結構 / 共享狀態 / 工具（虛線）</span>
+</div>
+
+<details>
+  <summary>📖 怎麼讀這張圖 ＋ 怎麼編輯（點開）</summary>
+  <p><b>子圖切換：</b>上方分頁可切換多張子圖，各自獨立編輯、各自存檔；<b>每張圖的線色語義見分頁下方的說明列</b>。</p>
+  <p><b>怎麼讀：</b>順著實線箭頭走 = 主流程；虛線 = 次要關係（請求往返 / 讀寫狀態 / 用工具）。節點顏色 = 架構層級、線段顏色 = 關係語義（見上方圖例與下方說明列）。把範例節點換成你專案的真實模組即可。</p>
+  <p><b>怎麼編輯（3 種方式都行）：</b></p>
+  <ul style="margin:4px 0;padding-left:22px;">
+    <li><b>滑鼠直接編輯</b>：拖曳節點移動（箭頭跟著走）；雙擊節點文字或箭頭文字可改字；單擊選取後按「🗑️ 刪除選取」或用左上下拉選單換顏色。</li>
+    <li><b>連線</b>：按「🔗 連線模式」，再依序點兩個節點，即建立箭頭。</li>
+    <li><b>箭頭換色 / 虛線</b>：單擊箭頭文字選取後，用工具列「線色」下拉換顏色（<u>線與字會一起變色</u>），或按「┄ 虛線切換」。</li>
+    <li><b>改原始碼</b>：用文字編輯器打開本檔，找 <code>&#47;*DATA_START*&#47; ... &#47;*DATA_END*&#47;</code> 區塊，直接改裡面的 nodes / edges 文字。</li>
+  </ul>
+  <p>所有編輯會<b>自動存在這台電腦的瀏覽器</b>（重整不會掉）。要永久保存或分享給別人，按「📄 下載可編輯 HTML」會把你目前的版本存成一個新檔。</p>
+</details>
+
+<div class="tabs" id="tabs"></div>
+<div id="diagramDesc"></div>
+
+<div id="canvasWrap">
+  <div id="world">
+    <svg id="edges" width="1620" height="1160"></svg>
+    <div id="labels"></div>
+    <div id="nodes"></div>
+  </div>
+</div>
+
+<div id="jsonPanel">
+  <div class="box">
+    <b>JSON（可複製保存，或貼上後按「套用」）</b>
+    <textarea id="jsonArea" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="jsonDownload">下載 .json</button>
+      <button id="jsonApply" class="primary">套用 JSON</button>
+      <button id="jsonClose">關閉</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================================================
+//  流程資料：改這裡就能改流程圖（也可直接用滑鼠編輯，會覆寫這份預設）
+//  layer 可填：external(灰) / common(藍) / slot(紫) / game(綠)
+//  edges 的 dashed:true = 虛線（次要關係）
+// ============================================================================
+const INITIAL_DATA = /*DATA_START*/{
+  "diagrams": [
+    {
+      "id": "example",
+      "name": "範例流程（換成你的）",
+      "desc": "範例：節點顏色=架構層級(綠=你的程式/紫=框架/藍=工具/灰=外部)；線色=關係語義(橙=請求/迴圈、藍=資料、綠=邏輯、灰虛線=次要)。把節點換成你專案的真實模組與檔名即可。",
+      "nodes": [
+        {
+          "id": "n_user",
+          "x": 80,
+          "y": 60,
+          "layer": "external",
+          "title": "👤 外部 / 使用者",
+          "sub": "請求來源（灰=external）"
+        },
+        {
+          "id": "n_entry",
+          "x": 80,
+          "y": 200,
+          "layer": "game",
+          "title": "入口模組",
+          "sub": "你的可改程式（綠）"
+        },
+        {
+          "id": "n_result",
+          "x": 480,
+          "y": 60,
+          "layer": "game",
+          "title": "輸出 / 結果",
+          "sub": "產出並回傳"
+        },
+        {
+          "id": "n_core",
+          "x": 480,
+          "y": 200,
+          "layer": "slot",
+          "title": "框架 / 核心",
+          "sub": "框架 / 依賴驅動（紫）"
+        },
+        {
+          "id": "n_util",
+          "x": 480,
+          "y": 340,
+          "layer": "common",
+          "title": "工具 / 基礎庫",
+          "sub": "共用工具（藍）"
+        },
+        {
+          "id": "n_loop",
+          "x": 80,
+          "y": 340,
+          "layer": "game",
+          "title": "重試 / 下一筆 ↺",
+          "sub": "迴圈範例"
+        },
+        {
+          "id": "n_spec",
+          "x": 850,
+          "y": 60,
+          "layer": "external",
+          "title": "📋 規格 / 註記範例",
+          "sub": "用 external(灰)層 + 📋 開頭當註記節點；內容放真實欄位 / 常數 / 規格，以 dashed 灰線連到相關節點。"
+        }
+      ],
+      "edges": [
+        {
+          "from": "n_user",
+          "to": "n_entry",
+          "label": "① 請求",
+          "color": "#ea580c",
+          "dashed": false
+        },
+        {
+          "from": "n_entry",
+          "to": "n_core",
+          "label": "呼叫框架",
+          "color": "#059669",
+          "dashed": false
+        },
+        {
+          "from": "n_core",
+          "to": "n_util",
+          "label": "用工具",
+          "color": "#2563eb",
+          "dashed": true
+        },
+        {
+          "from": "n_core",
+          "to": "n_result",
+          "label": "產出",
+          "color": "#059669",
+          "dashed": false
+        },
+        {
+          "from": "n_result",
+          "to": "n_user",
+          "label": "② 回傳",
+          "color": "#2563eb",
+          "dashed": true
+        },
+        {
+          "from": "n_core",
+          "to": "n_loop",
+          "label": "需重試",
+          "color": "#ea580c",
+          "dashed": false
+        },
+        {
+          "from": "n_loop",
+          "to": "n_entry",
+          "label": "↺ 下一筆",
+          "color": "#ea580c",
+          "dashed": true
+        },
+        {
+          "from": "n_result",
+          "to": "n_spec",
+          "label": "規格",
+          "color": "#64748b",
+          "dashed": true
+        }
+      ]
+    }
+  ]
+}/*DATA_END*/;
+
+// ============================================================================
+const LS_KEY='flow_diagram_v1';
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem(LS_KEY));
+    if(s){
+      let d;
+      if(s.diagrams)d=s;                                   // 新版多子圖格式
+      else if(s.nodes)d={diagrams:[{id:'main',name:'主流程（按一次 Spin）',nodes:s.nodes,edges:s.edges}]}; // 舊版單圖 → 遷移
+      else d=clone(INITIAL_DATA);
+      // 與 INITIAL_DATA 對齊:補上新子圖 / 新節點 / 新箭頭 / desc（保留使用者既有位置與編輯）
+      const edgeKey=e=>e.from+'>'+e.to;
+      INITIAL_DATA.diagrams.forEach(init=>{
+        const ex=d.diagrams.find(x=>x.id===init.id);
+        if(!ex){d.diagrams.push(clone(init));return;}
+        if(!ex.desc&&init.desc)ex.desc=init.desc;
+        const haveN=new Set(ex.nodes.map(n=>n.id));
+        init.nodes.forEach(n=>{if(!haveN.has(n.id))ex.nodes.push(clone(n));}); // 補新節點(如 📋 規格註記)
+        const haveE=new Set(ex.edges.map(edgeKey));
+        init.edges.forEach(e=>{if(!haveE.has(edgeKey(e)))ex.edges.push(clone(e));}); // 補新箭頭
+      });
+      return d;
+    }
+  }catch(e){}
+  return clone(INITIAL_DATA);
+}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(cleanData()));}catch(e){}}
+
+let data=load();
+let current=0;              // 目前顯示哪一張子圖
+function cur(){return data.diagrams[current];}
+let selected=null;          // {type:'node'|'edge', id}
+let connectMode=false, connectFrom=null;
+
+const world=document.getElementById('world');
+const svg=document.getElementById('edges');
+const nodeLayer=document.getElementById('nodes');
+const labelLayer=document.getElementById('labels');
+const layerSel=document.getElementById('layerSel');
+const edgeColorSel=document.getElementById('edgeColorSel');
+
+function escapeHtml(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function getNode(id){return cur().nodes.find(n=>n.id===id);}
+function center(n){const w=n._el.offsetWidth,h=n._el.offsetHeight;return {x:n.x+w/2,y:n.y+h/2};}
+function border(n,tx,ty){
+  const w=n._el.offsetWidth,h=n._el.offsetHeight,cx=n.x+w/2,cy=n.y+h/2;
+  const dx=tx-cx,dy=ty-cy;
+  if(dx===0&&dy===0)return{x:cx,y:cy};
+  const sx=dx!==0?(w/2)/Math.abs(dx):Infinity;
+  const sy=dy!==0?(h/2)/Math.abs(dy):Infinity;
+  const s=Math.min(sx,sy);
+  return{x:cx+dx*s,y:cy+dy*s};
+}
+
+function render(){
+  const dd=document.getElementById('diagramDesc');if(dd)dd.textContent=cur().desc||'';
+  nodeLayer.innerHTML='';
+  cur().nodes.forEach(n=>{
+    const d=document.createElement('div');
+    d.className='node layer-'+n.layer+((selected&&selected.type==='node'&&selected.id===n.id)?' sel':'');
+    d.style.left=n.x+'px';d.style.top=n.y+'px';
+    d.dataset.id=n.id;
+    d.innerHTML='<div class="t" data-f="title">'+escapeHtml(n.title)+'</div><div class="s" data-f="sub">'+escapeHtml(n.sub||'')+'</div>';
+    n._el=d;
+    nodeLayer.appendChild(d);
+  });
+  renderEdges();
+}
+
+function edgeStroke(e){return e.color||'#94a3b8';}
+function edgeText(e){return e.color||'#475569';}
+function renderEdges(){
+  labelLayer.innerHTML='';
+  // 為每種用到的顏色各產生一個對應色的箭頭頭（含選取色）
+  const colors=new Set(['#f59e0b']);
+  cur().edges.forEach(e=>colors.add(edgeStroke(e)));
+  let lines='<defs>';
+  colors.forEach(c=>{lines+='<marker id="arw'+c.replace('#','')+'" markerWidth="12" markerHeight="12" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,3.5 L0,7 Z" fill="'+c+'"/></marker>';});
+  lines+='</defs>';
+  cur().edges.forEach((e,i)=>{
+    const a=getNode(e.from),b=getNode(e.to);
+    if(!a||!b||!a._el||!b._el)return;
+    const ac=center(a),bc=center(b);
+    const p1=border(a,bc.x,bc.y),p2=border(b,ac.x,ac.y);
+    const sel=(selected&&selected.type==='edge'&&selected.id===i);
+    const col=sel?'#f59e0b':edgeStroke(e);
+    lines+='<line x1="'+p1.x+'" y1="'+p1.y+'" x2="'+p2.x+'" y2="'+p2.y+'" class="edge'+(e.dashed?' dashed':'')+'" style="stroke:'+col+';stroke-width:'+(sel?3:2)+';" marker-end="url(#arw'+col.replace('#','')+')"/>';
+    if(e.label){
+      const lab=document.createElement('div');
+      lab.className='elabel'+(sel?' sel':'');
+      lab.style.left=((p1.x+p2.x)/2)+'px';lab.style.top=((p1.y+p2.y)/2)+'px';
+      lab.style.color=sel?'#0f172a':edgeText(e);
+      lab.textContent=e.label;lab.dataset.idx=i;
+      labelLayer.appendChild(lab);
+    }
+  });
+  svg.innerHTML=lines;
+}
+
+function selRange(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);}
+function clearSelVisual(){document.querySelectorAll('.node.sel').forEach(x=>x.classList.remove('sel'));}
+
+// ---- 拖曳 / 選取 / 連線 ----
+nodeLayer.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.node');if(!el)return;
+  if(e.target.isContentEditable)return;
+  const id=el.dataset.id,n=getNode(id);
+
+  if(connectMode){
+    if(!connectFrom){connectFrom=id;el.classList.add('sel');}
+    else{
+      if(connectFrom!==id){cur().edges.push({from:connectFrom,to:id,label:'新箭頭',dashed:false});save();}
+      connectFrom=null;render();
+    }
+    return;
+  }
+
+  clearSelVisual();selected={type:'node',id};el.classList.add('sel');
+  layerSel.value=n.layer;
+  const sx=e.clientX,sy=e.clientY,ox=n.x,oy=n.y;let moved=false;
+  function mv(ev){
+    const dx=ev.clientX-sx,dy=ev.clientY-sy;
+    if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
+    n.x=ox+dx;n.y=oy+dy;el.style.left=n.x+'px';el.style.top=n.y+'px';renderEdges();
+  }
+  function up(){window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);if(moved)save();}
+  window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);
+});
+
+nodeLayer.addEventListener('dblclick',e=>{
+  const f=e.target.closest('[data-f]');if(!f)return;
+  const el=e.target.closest('.node');const id=el.dataset.id,field=f.dataset.f;
+  f.contentEditable=true;f.focus();selRange(f);
+  f.addEventListener('blur',()=>{getNode(id)[field]=f.textContent.trim();f.contentEditable=false;save();render();},{once:true});
+});
+
+// ---- 箭頭文字：選取 / 編輯 ----
+labelLayer.addEventListener('pointerdown',e=>{
+  const el=e.target.closest('.elabel');if(!el||e.target.isContentEditable)return;
+  const idx=+el.dataset.idx;
+  selected={type:'edge',id:idx};
+  edgeColorSel.value=cur().edges[idx].color||'';
+  render();
+});
+labelLayer.addEventListener('dblclick',e=>{
+  const el=e.target.closest('.elabel');if(!el)return;
+  const idx=+el.dataset.idx;
+  el.contentEditable=true;el.focus();selRange(el);
+  el.addEventListener('blur',()=>{cur().edges[idx].label=el.textContent.trim();el.contentEditable=false;save();render();},{once:true});
+});
+
+// ---- 空白處取消選取 ----
+world.addEventListener('pointerdown',e=>{if(e.target===world){selected=null;clearSelVisual();render();}});
+
+// ---- 工具列 ----
+document.getElementById('btnAdd').addEventListener('click',()=>{
+  const cw=document.getElementById('canvasWrap');
+  const id='n'+Date.now();
+  cur().nodes.push({id,x:cw.scrollLeft+220,y:cw.scrollTop+140,layer:layerSel.value,title:'新節點',sub:'說明'});
+  selected={type:'node',id};save();render();
+});
+document.getElementById('btnDel').addEventListener('click',()=>{
+  if(!selected)return;
+  if(selected.type==='node'){
+    cur().nodes=cur().nodes.filter(n=>n.id!==selected.id);
+    cur().edges=cur().edges.filter(e=>e.from!==selected.id&&e.to!==selected.id);
+  }else{cur().edges.splice(selected.id,1);}
+  selected=null;save();render();
+});
+const btnConnect=document.getElementById('btnConnect');
+btnConnect.addEventListener('click',()=>{
+  connectMode=!connectMode;connectFrom=null;
+  btnConnect.classList.toggle('on',connectMode);
+  btnConnect.textContent=connectMode?'🔗 連線中（點兩個節點）':'🔗 連線模式';
+  clearSelVisual();
+});
+layerSel.addEventListener('change',()=>{
+  if(selected&&selected.type==='node'){getNode(selected.id).layer=layerSel.value;save();render();}
+});
+edgeColorSel.addEventListener('change',()=>{
+  if(selected&&selected.type==='edge'){
+    const v=edgeColorSel.value;
+    if(v)cur().edges[selected.id].color=v;else delete cur().edges[selected.id].color;
+    save();render();
+  }else alert('請先點一條箭頭的文字選取它');
+});
+document.getElementById('btnDash').addEventListener('click',()=>{
+  if(selected&&selected.type==='edge'){cur().edges[selected.id].dashed=!cur().edges[selected.id].dashed;save();render();}
+  else alert('請先點一條箭頭的文字選取它');
+});
+document.getElementById('btnReset').addEventListener('click',()=>{
+  if(confirm('確定要還原成預設流程圖？目前的編輯會清除。')){
+    localStorage.removeItem(LS_KEY);data=clone(INITIAL_DATA);current=0;selected=null;renderTabs();render();
+  }
+});
+
+// ---- JSON 匯出 / 匯入 ----
+const jsonPanel=document.getElementById('jsonPanel'),jsonArea=document.getElementById('jsonArea');
+function cleanData(){return {diagrams:data.diagrams.map(dg=>({id:dg.id,name:dg.name,desc:dg.desc,nodes:dg.nodes.map(({_el,...r})=>r),edges:dg.edges}))};}
+document.getElementById('btnJson').addEventListener('click',()=>{jsonArea.value=JSON.stringify(cleanData(),null,2);jsonPanel.classList.add('show');});
+document.getElementById('jsonClose').addEventListener('click',()=>jsonPanel.classList.remove('show'));
+document.getElementById('jsonApply').addEventListener('click',()=>{
+  try{const o=JSON.parse(jsonArea.value);if(!o.diagrams)throw 0;data=o;current=0;save();renderTabs();render();jsonPanel.classList.remove('show');}
+  catch(e){alert('JSON 格式不正確（需含 diagrams）');}
+});
+function downloadBlob(text,name,type){
+  const b=new Blob([text],{type});const u=URL.createObjectURL(b);
+  const a=document.createElement('a');a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);
+}
+document.getElementById('jsonDownload').addEventListener('click',()=>downloadBlob(JSON.stringify(cleanData(),null,2),'flow-diagram.json','application/json'));
+
+// ---- 下載「把目前版本內嵌」的可編輯 HTML ----
+document.getElementById('btnHtml').addEventListener('click',()=>{
+  const json=JSON.stringify(cleanData());
+  let html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+  html=html.replace(/\/\*DATA_START\*\/[\s\S]*?\/\*DATA_END\*\//,'/*DATA_START*/'+json+'/*DATA_END*/');
+  downloadBlob(html,'flow-diagram.html','text/html');
+});
+
+function renderTabs(){
+  const t=document.getElementById('tabs');t.innerHTML='';
+  data.diagrams.forEach((dg,i)=>{
+    const b=document.createElement('button');
+    b.textContent=dg.name;b.className=(i===current?'active':'');
+    b.addEventListener('click',()=>{current=i;selected=null;connectMode=false;connectFrom=null;btnConnect.classList.remove('on');btnConnect.textContent='🔗 連線模式';renderTabs();render();});
+    t.appendChild(b);
+  });
+}
+renderTabs();
+render();
+</script>
+</body>
+</html>
