@@ -1,0 +1,86 @@
+{
+  "tool": "image_gen built-in",
+  "created": "2026-12-15",
+  "characters": {
+    "Symbol03": {
+      "side": "left",
+      "facing": "right",
+      "spine": "assets/Game/Spine/Battle/Symbol03/Symbol03.json",
+      "prefab": "assets/Game/Prefab/Battle/Symbol03_BattleSpine.prefab",
+      "images": [
+        "Symbol03-battle.png",
+        "Symbol03-defense.png",
+        "Symbol03-punch.png",
+        "Symbol03-hit.png"
+      ]
+    },
+    "M2": {
+      "side": "right",
+      "facing": "left",
+      "spine": "assets/Game/Spine/Battle/M2/M2.json",
+      "prefab": "assets/Game/Prefab/Battle/M2_BattleSpine.prefab",
+      "images": [
+        "M2-battle-body.png",
+        "M2-defense-body.png",
+        "M2-slash-body.png",
+        "M2-hit-body.png",
+        "M2-katana.png"
+      ]
+    }
+  },
+  "imageDirectory": "GameArt/Battle",
+  "spine": {
+    "version": "3.8.99",
+    "fixedScale": true,
+    "clips": {
+      "battle_idle": {
+        "seconds": 2.4,
+        "loop": true
+      },
+      "defend_hit": {
+        "seconds": 3,
+        "next": "battle_idle"
+      },
+      "attack_punch": {
+        "character": "Symbol03",
+        "seconds": 1.2,
+        "next": "battle_idle"
+      },
+      "attack_slash": {
+        "character": "M2",
+        "seconds": 1.2,
+        "next": "battle_idle"
+      },
+      "hit_react": {
+        "seconds": 1.2,
+        "next": "battle_idle"
+      }
+    },
+    "katana": "One shared rigid katana attachment for all M2 poses. Static mesh narrows blade and reduces curve to follow the final reference. Only translation and rotation animate. No reflection, scale, shear, or deform keys. Blade, guard, and hilt remain aligned; horizontal left slash has tip slightly upward and cutting edge below."
+  },
+  "previewScene": "assets/Game/Scene/Scene_Battle_M2_Symbol03.scene",
+  "originalScene": "assets/Game/Scene/Scene_Game_SlotOnePice.scene",
+  "originalPairRetained": true,
+  "validation": {
+    "nativeCocosPlayback": "All four clips on both characters loaded and returned to idle; M2 shared katana scale [1,1]; no browser errors.",
+    "visual": "Inspected idle, guard, slash and hit using freeze controls in localhost preview.",
+    "commands": [
+      "python tools/validate_battle_spine.py --scene assets/Game/Scene/Scene_Battle_M2_Symbol03.scene Symbol03 M2",
+      "node tools/test-battle-actions.cjs"
+    ]
+  },
+  "prompts": {
+    "m2SwordIdlePrompt": "EDIT this M2 full-body pose: CRITICAL CORRECTION he is a SWORDSMAN, NOT an empty-handed boxer. Preserve exact green spiky hair, gold earring, green outfit, brown cross straps, magenta red sash and wrist wraps, brown open-toe boots, chibi proportions, same head/body size and square transparent framing. STRICT SCREEN LEFT facing side profile, nose and focused gaze LEFT, one eye visible, never toward viewer. BOTH HANDS GRIP ONE DRAWN KATANA in a believable two-handed ready stance in front of his torso, sword tip angled up toward SCREEN LEFT. A sharp clean silver blade with subtle blue reflection, gold circular guard, RED diamond-wrapped hilt matching the red sword in his waist set. Three scabbards remain secured at waist, TWO swords still sheathed with white and black handles visible, red-hilt sword now in hands. No extra hands, no duplicates of the drawn sword handle in sheath. Stand with knees bent and feet apart; firm battle-ready expression. Keep hair top at 3% and boot soles at 96%, full character height and body size unchanged. Entire drawn blade must fit INSIDE canvas, tip no higher than hair, no cut-off weapons. Genuine transparent alpha, no floor, no text, no effects, one character only, same glossy high-end 3D chibi toy style.",
+    "symbol03IdlePrompt": "Create ONE production transparent full-body BATTLE-READY standing pose for Symbol03 using this reference as exact identity/style guide. Same slicked-back black hair, horizontal stitched scar across nose/cheek, cigar, stern face, long dark charcoal coat with large pale fur collar and gold buttons, green cravat, olive trousers, black buckled shoes, ONE large polished GOLD HOOK replacing one hand and ONE normal hand. Keep the hook anatomy: do NOT create two normal hands, no extra arms. CRITICAL STRICT SCREEN RIGHT FACING SIDE PROFILE, nose and gaze point RIGHT, only one eye visible, never toward viewer. This is the LEFT fighter. Combat stance: knees slightly bent, feet apart planted, normal hand clenched in a raised boxing guard, gold hook and forearm held protectively forward near chest, alert ready-to-fight. Preserve glossy premium 3D chibi toy rendering and proportions. Full-body centered square canvas, hair top at 3%, shoe soles at 96%, about 92% canvas height, full coat/hook/shoes inside frame. Genuine transparent alpha background, no floor, no shadow ellipse, no text, no effects, no other character.",
+    "m2DefenseCorrectionPrompt": "CORRECT THE SWORD ANATOMY AND HAND GRIP in this M2 defensive sprite. Keep character identity, face, green spiky hair, clothing, pose, boots, proportions, original canvas size/height, left-facing profile and transparent background. This is a two-handed HIGH KATANA BLOCK, but the current sword/hands are physically malformed. Rebuild the held katana as ONE COHERENT WEAPON with a SINGLE continuous centerline: the SILVER BLADE from upper-left tip approximately (8% width, 7% height) down to its base at (29%, 38%); a SMALL FLAT GOLD circular TSUBA GUARD centered at (30%, 40%) perpendicular to that same sword axis; ONE STRAIGHT RED-WRAPPED HILT extending from behind the guard diagonally DOWN-RIGHT to about (40%, 54%). Blade base, guard, handle and gold endcap MUST CONNECT along the SAME axis, no fork, no offset handle, no disjoint blade. The katana blade may have a very gentle authentic curve, never a wavy blade. BOTH hands close around ONLY the RED HANDLE, one immediately BELOW the tsuba, the other nearer the pommel. ALL fingers strictly behind the gold guard; NO hand on the silver cutting blade, NO hand above/in front of the guard, NO extra hilt pieces. Elbows bent, hands in front of upper chest/face, chin tucked behind the sword guard to block incoming attacks from LEFT. Show both hands clearly and anatomically correct. Leave two white/black swords sheathed at waist as reference. Full tip, handle, both arms, boots and character fit canvas. Glossy chibi 3D style, genuine transparent alpha, no annotations, no arrows, no text, no effects.",
+    "symbol03DefensePrompt": "EDIT this Symbol03 sprite into a high TWO-ARM DEFENSE pose. Preserve exact slick black hair, nose/cheek stitched scar, cigar, fur-collared long black coat, green cravat, olive trousers, buckled black shoes, ONE normal hand and ONE polished GOLD HOOK arm; never create a second normal hand or extra arms. STRICT SCREEN RIGHT side profile, one visible eye and gaze RIGHT, not viewer-facing. Raise the normal forearm and the gold-hook forearm in front of the brow, face and chest as a compact crossed-arm shield; keep hook curve pointing outward away from own face, normal fist near cheek. Chin tucked, shoulders hunched and knees braced against attack from RIGHT; lean subtly back LEFT. Make this clearly defending, distinct from boxing ready stance. Keep exact character height, head/body size, square framing and shoe baseline as reference, all hook/coat/shoes inside frame. Same glossy premium chibi 3D style. Genuine transparent background, no text, no other figures, no effects, no ground.",
+    "m2SlashEdgeCorrectionPrompt": "EDIT ONLY THE SILVER BLADE ORIENTATION in image 1 (the full M2 slash sprite). Images 2 and 3 are the CORRECT katana design reference. The current horizontal blade in image 1 is UPSIDE DOWN: its tip curves DOWN and convex cutting edge faces UP, which the user explicitly rejected. Fix it: keep the gold guard, red hilt, BOTH hands, arms, character, stance and all framing unchanged. The new silver blade extends LEFT from the guard but its pointed TIP MUST CURVE UP (toward upper-left), NOT DOWN. The sharp BRIGHT CUTTING EDGE is along the LOWER CONVEX curve facing outward toward opponent, and the DARKER BLUNT SPINE is along the UPPER CONCAVE side. Think of taking the correct upward-left katana from reference and rigidly rotating it to a nearly horizontal left-forward slashing angle WITHOUT mirroring the blade shape. Visually: guard around x30%/y58%; blade base directly attached there; pointed tip around x4%/y51%, i.e. ABOVE the base; the convex sharp lower edge gently bows DOWN below the tip-to-base chord. ONE clean katana with subtle authentic smooth curvature, straight blade/guard/hilt connection, no kink or twist or wavy shape, no detached parts. Do NOT change hands, hilt, character or add another sword. Preserve genuine transparent alpha, same square canvas and same pose, no text or marks or effects.",
+    "symbol03AttackCorrectionPrompt": "Correct the FRAMING of this right-facing Symbol03 punch sprite. Preserve exact character, profile, normal-hand straight punch RIGHT and gold-hook hand tucked at chest, clothing, face, head/body proportions and glossy chibi rendering. Entire punching fist on right, flared coat hem on left, both shoes and hair must be COMPLETELY VISIBLE with at least 4% genuine transparent padding on ALL FOUR edges. Currently fist and coat are too close to/cut by edges. Compact the body twist and arm extension slightly, or reposition silhouette gently, so nothing clips; keep same character height and head size. Right-facing side profile, no camera-facing change, no extra hands, hook stays a gold hook. No effects, no text, no background, transparent alpha.",
+    "symbol03HitPrompt": "EDIT Symbol03 into BEING HIT from SCREEN RIGHT, clearly not blocking. Preserve slick black hair, stitched nose scar, cigar, fur collar long dark coat, green cravat, olive pants, buckled shoes, ONE gold hook arm and ONE normal hand. STRICT SCREEN RIGHT side profile, nose still right, not camera. Chest and head arch and recoil backward LEFT, eyes shut and mouth grimaces in pain. Both arms knocked LOW and APART, normal hand open near waist, gold hook lowered outward at side, face/chest unprotected, no crossed guard. Knees bent, still standing, shoe soles stay at same baseline. Keep exact original character/head/body size, full coat/hook/shoes/hair inside square frame with at least 4% transparent padding all edges. No extra normal hand, hook stays hook. Same glossy 3D chibi rendering, genuine transparent alpha, no blood, no wounds, no effects, no text, no ground, one full-body character.",
+    "m2BodyIdlePrompt": "Layer extraction for a Spine rig. REMOVE ONLY THE ONE KATANA CURRENTLY HELD IN HIS TWO HANDS: remove its SILVER BLADE, GOLD GUARD, RED HANDLE and GOLD POMMEL completely. Keep BOTH HANDS and ALL FINGERS exactly in their existing closed gripping pose and positions, as if gripping an invisible handle. Keep every other character feature, pose, head size, canvas framing, clothing, hair, feet and the TWO SHEATHED WHITE/BLACK-HILT SWORDS at waist unchanged. Where the removed held weapon was outside the body, restore genuine transparent alpha; where it overlapped the character, reconstruct only the tiny underlying clothing/hand region. No visible part of the held weapon should remain, no new weapons, no rod in hands. This is a BODY LAYER to composite under a separate rigid katana, not an empty-hand redesign. Do not reposition hands, resize the character or rotate the pose. Output same square composition, genuine transparent background.",
+    "m2BodyDefensePrompt": "Layer extraction for a Spine rig. REMOVE ONLY THE ONE KATANA CURRENTLY HELD IN HIS TWO HANDS: remove its SILVER BLADE, GOLD GUARD, RED HANDLE and GOLD POMMEL completely. Keep BOTH HANDS and ALL FINGERS exactly in their existing closed gripping pose and positions, as if gripping an invisible handle. Keep every other character feature, pose, head size, canvas framing, clothing, hair, feet and the TWO SHEATHED WHITE/BLACK-HILT SWORDS at waist unchanged. Where the removed held weapon was outside the body, restore genuine transparent alpha; where it overlapped the character, reconstruct only the tiny underlying clothing/hand region. No visible part of the held weapon should remain, no new weapons, no rod in hands. This is a BODY LAYER to composite under a separate rigid katana, not an empty-hand redesign. Do not reposition hands, resize the character or rotate the pose. Output same square composition, genuine transparent background.",
+    "m2BodySlashPrompt": "Layer extraction for a Spine rig. REMOVE ONLY THE ONE KATANA CURRENTLY HELD IN HIS TWO HANDS: remove its SILVER BLADE, GOLD GUARD, RED HANDLE and GOLD POMMEL completely. Keep BOTH HANDS and ALL FINGERS exactly in their existing closed gripping pose and positions, as if gripping an invisible handle. Keep every other character feature, pose, head size, canvas framing, clothing, hair, feet and the TWO SHEATHED WHITE/BLACK-HILT SWORDS at waist unchanged. Where the removed held weapon was outside the body, restore genuine transparent alpha; where it overlapped the character, reconstruct only the tiny underlying clothing/hand region. No visible part of the held weapon should remain, no new weapons, no rod in hands. This is a BODY LAYER to composite under a separate rigid katana, not an empty-hand redesign. Do not reposition hands, resize the character or rotate the pose. Output same square composition, genuine transparent background.",
+    "m2BodyHitPrompt": "Layer extraction for a Spine rig. REMOVE ONLY THE ONE KATANA CURRENTLY HELD IN HIS TWO HANDS: remove its SILVER BLADE, GOLD GUARD, RED HANDLE and GOLD POMMEL completely. Keep BOTH HANDS and ALL FINGERS exactly in their existing closed gripping pose and positions, as if gripping an invisible handle. Keep every other character feature, pose, head size, canvas framing, clothing, hair, feet and the TWO SHEATHED WHITE/BLACK-HILT SWORDS at waist unchanged. Where the removed held weapon was outside the body, restore genuine transparent alpha; where it overlapped the character, reconstruct only the tiny underlying clothing/hand region. No visible part of the held weapon should remain, no new weapons, no rod in hands. This is a BODY LAYER to composite under a separate rigid katana, not an empty-hand redesign. Do not reposition hands, resize the character or rotate the pose. Output same square composition, genuine transparent background.",
+    "m2KatanaCurveCorrectionPrompt": "Correct ONLY the curve direction of the standalone katana (image 1), using image 2 as the user's APPROVED blade shape. Keep the gold guard, vertical straight red handle and pommel unchanged. The current vertical blade bends to the LEFT of the handle axis; this makes the horizontal attack tip point DOWN, which is the rejected orientation. Required: when the handle is vertical at x~50%, the blade base exits straight UP on that same axis, then the blade gently curves toward SCREEN RIGHT, with its TIP at x~60%, y~3%, i.e. RIGHT of the handle centerline. Keep the cutting edge on the LEFT/OUTER CONVEX side of this curve, bright sharp bevel LEFT; dark blunt spine on the RIGHT/INNER CONCAVE side. The centerline starts vertical at base then curves right smoothly like an authentic Japanese katana, no kink, no wavy blade. When this exact weapon is rigidly rotated 90 degrees counterclockwise to point LEFT, its TIP must point slightly UP and the cutting edge must be on the LOWER convex edge. This is essential. Do not mirror the handle, add a second sword, or change scale/framing. Full sword on transparent alpha, no hands, no text, no diagram labels. Match approved blade shape and glossy chibi 3D finish."
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mode": "built-in image_gen",
+  "output": "Scatter-symbol.png",
+  "size": [
+    256,
+    256
+  ],
+  "prompt": "Use case: stylized-concept. Asset type: one premium slot reel SCATTER symbol. Input image 1 is the SUBJECT REFERENCE: a charming miniature pirate ship with sunny yellow lion figurehead, orange petal mane, white crossbones integrated below figurehead, warm timber railings, red and white rounded hull, white sails, straw-hat skull emblem on the front sail, two short masts with small black pirate flags. Preserve these recognizable ship details, three-quarter view pointing toward the viewer's left, show the entire ship. Input image 2 is STYLE REFERENCE ONLY: match its polished colorful 3D collectible chibi rendering, warm top-left key light, luminous crisp highlights, sculpted rounded forms and vivid saturated palette. Do not include the boy or monkey from image 2. Redesign the ship into a compact, strongly readable, unified square slot symbol with enlarged lion face and broad main sail, simplified small ropes and rigging so it reads at 256px. Integrate a bold polished gold dimensional title plaque across the lower front beneath the ship, inscribed with EXACT text 'SCATTER' in large uppercase bold beveled warm-gold letters with a dark reddish-brown outline and strong contrast, word spelled S C A T T E R, clear at thumbnail scale. Ship is the main subject, text occupies about lower 20 percent. Isolated actual transparent alpha background. Square composition, full silhouette and title entirely inside frame, subject occupies about 84 percent canvas with generous clear margins all sides. No surrounding sea, no sky, no island, no background scenery, no ground plane, no photo, no rectangular backplate, no UI, no watermark, no additional text. Attractive high quality finished game asset matching the provided M2 style."
+}

@@ -1,0 +1,20 @@
+{
+  "mode": "built-in image_gen",
+  "assets": [
+    {
+      "key": "M1",
+      "path": "E:\\AI collection\\AI_Slot\\SlotOnePice\\Symbol\\Snipaste_2026-12-11_17-16-27.png",
+      "prompt": "Use case: stylized-concept. Asset type: individual slot reel symbol M1. Input image is the character identity and styling reference. Create one premium polished chibi green-haired three-sword swordsman slot symbol, keeping his recognizable spiky green hair, closed laughing eyes, very broad joyful open smile, small earring, green outfit and three sheathed swords, seated confident squat pose inspired by reference. Consistent game set art direction: high-end colorful 3D collectible chibi figurine, oversized head, compact readable full body, clean sculpted forms, warm top-left key light, crisp edge highlights, rich saturated colors, clear silhouette readable at small reel sizes. Square 1024x1024 composition, single character centered, full silhouette and sword tips inside canvas, about 86% canvas height with safe transparent margins. Actual transparent alpha background. No floor, no scenery, no cast shadow outside character, no panel, no frame, no badge, no coins, no letters, no M1 label, no watermark. Retain original identity; improve reference into finished slot artwork."
+    },
+    {
+      "key": "M2",
+      "path": "E:\\AI collection\\AI_Slot\\SlotOnePice\\Symbol\\Snipaste_2026-12-11_17-17-52.png",
+      "prompt": "Use case: stylized-concept. Asset type: individual slot reel symbol M2. Input image is the character identity and styling reference. Create one premium polished chibi straw-hat pirate boy slot symbol, keeping his recognizable straw hat with red band, black hair, closed laughing eyes, very broad joyful open smile, small scar beneath left eye, dark open jacket, blue shorts and red sandals, seated on small wooden barrel like reference with the tiny monkey companion on shoulder. Consistent game set art direction: high-end colorful 3D collectible chibi figurine, oversized head, compact readable full body, clean sculpted forms, warm top-left key light, crisp edge highlights, rich saturated colors, clear silhouette readable at small reel sizes. Square 1024x1024 composition, single central character and integrated barrel/monkey, full silhouette and hat inside canvas, about 86% canvas height with safe transparent margins. Actual transparent alpha background. No floor, no scenery, no cast shadow outside character, no panel, no frame, no badge, no coins, no letters, no M2 label, no watermark. Retain original identity; improve reference into finished slot artwork."
+    },
+    {
+      "key": "M3",
+      "path": "E:\\AI collection\\AI_Slot\\SlotOnePice\\Symbol\\Snipaste_2026-12-11_17-21-39.png",
+      "prompt": "Use case: stylized-concept. Asset type: individual slot reel symbol M3. Input image is the character identity and pose reference. Create one premium polished chibi blond martial-artist cook slot symbol, preserving recognizable side-swept blond hair covering one eye, curled eyebrow, mischievous confident grin and black double-breasted suit with gold buttons. Dynamic forward kicking pose inspired by reference, one raised boot surrounded by a compact red-orange sculpted flame, other leg bent, both arms visible. Match this set art direction precisely: high-end colorful 3D collectible chibi figurine, oversized head, compact readable full body, clean sculpted forms, warm top-left key light, crisp edge highlights, rich saturated colors, clear silhouette readable at small reel sizes. Square 1024x1024 composition, single character centered, full silhouette, boots, hair and compact flame completely inside canvas, about 86% canvas height with safe transparent margins. Actual transparent alpha background. No floor, no scenery, no cast shadow outside character, no panel, no frame, no badge, no coins, no letters, no M3 label, no watermark. Render anew at high quality while retaining character identity; reference is low resolution, do not replicate pixelation."
+    }
+  ]
+}

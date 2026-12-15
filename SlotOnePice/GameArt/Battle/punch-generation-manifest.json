@@ -1,0 +1,21 @@
+{
+  "tool": "image_gen built-in",
+  "created": "2026-12-14",
+  "animation": "attack_punch",
+  "duration": 1.2,
+  "returnsTo": "battle_idle",
+  "trigger": "double-click / double-tap fighter, or BattleIdleController.playAttack(fighterNodeName)",
+  "fixedScale": true,
+  "artwork": {
+    "Symbol05": "Symbol05-punch.png",
+    "M1": "M1-punch.png"
+  },
+  "directions": {
+    "Symbol05": "right",
+    "M1": "left"
+  },
+  "prompts": {
+    "Symbol05": "Edit this LEFT fighter game sprite into the THIRD ANIMATION KEY POSE: a powerful straight PUNCH toward his opponent on SCREEN RIGHT. Preserve the exact same Symbol05 horned blond muscular pirate, same cream horns, golden hair, orange skin, turquoise sash, skull belt, shorts, white wrist wraps and bare feet, same glossy high quality chibi 3D toy rendering. STRICT RIGHT-FACING SIDE PROFILE, only one visible eye, gaze RIGHT, never looking at viewer. Action: one arm is FULLY EXTENDED HORIZONTALLY TO SCREEN RIGHT at opponent face height, very clear large clenched fist aiming right; elbow nearly straight; the other fist stays tucked protectively near his cheek. Torso twists and leans forward toward RIGHT, back leg pushes, front knee bends into a grounded attacking stance. Feet still near the same two x positions and EXACT same ground baseline as reference. Keep the same character height, same head and body size as reference, no shrinking or zoom out; leave the left hair silhouette and top horn heights close to reference. Fit the fully extended attacking fist within the RIGHT edge of the square canvas using the available empty space. All horns, hair, fist, feet fully visible. Isolated TRUE TRANSPARENT background. No special effects, no trails, no motion blur, no weapons, no text, no other characters. One clean full-body cutout sprite; clear extended straight punch rather than raised boxing guard.",
+    "M1": "Edit this RIGHT fighter game sprite into the THIRD ANIMATION KEY POSE: a powerful straight PUNCH toward the opponent on SCREEN LEFT. Preserve the exact same M1 black-haired straw-hat pirate, straw hat with red band, red vest, blue shorts, yellow sash and sandals, identical glossy chibi 3D toy rendering, identical head/body size and proportions. STRICT LEFT-FACING SIDE PROFILE, one visible eye, gaze LEFT, never toward camera. One arm fully EXTENDED HORIZONTALLY toward SCREEN LEFT at opponent face height with a clear clenched fist, elbow nearly straight; other fist tucked near his cheek in guard. Torso twists and leans forward LEFT, rear leg pushes, front knee bends in a grounded attacking stance. Both sandal soles on EXACT same baseline, foot positions close to reference but allow an attacking forward step. Keep original full character height, no shrinking, no zoom out, no enlarging. Hat/head occupy same vertical region and same size. Put extended punch fist in the empty LEFT side of the square canvas. All parts fully within frame, from hat to sandals and extended fist. One full-body clean cutout, genuine TRANSPARENT background, no ground, no other character, no weapons, no effects, no trails, no text. Clear extended straight punch, distinctly different from original boxing guard."
+  }
+}

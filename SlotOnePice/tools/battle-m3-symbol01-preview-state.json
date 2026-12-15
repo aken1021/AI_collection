@@ -1,0 +1,11 @@
+{
+  "scene": "assets/Game/Scene/Scene_Battle_M3_Symbol01.scene",
+  "sceneUuid": "ab3e784f-a064-4116-81f1-c950aa62b16e",
+  "skeletonData": {
+    "Symbol01": "e7820541-d1bd-472e-8e62-23abc67cb6f7",
+    "M3": "f18f5bb8-2928-49ad-8195-cc41a5d1d4f9"
+  },
+  "leftNode": "6fAWS4OK5D77plQ0q2/qTX",
+  "rightNode": "09z/vkQvZPepheQUcvDjuU",
+  "previousPairsRetained": true
+}

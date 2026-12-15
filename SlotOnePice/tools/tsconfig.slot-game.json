@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "skipLibCheck": true,
+    "types": [],
+    "lib": ["ES2019", "DOM"]
+  },
+  "include": ["../assets/**/*.ts", "../temp/declarations/*.d.ts"],
+  "exclude": ["../extensions", "../library"]
+}

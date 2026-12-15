@@ -1,0 +1,51 @@
+Symbol05.png
+size: 1254,1254
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+fighter
+  rotate: false
+  xy: 0, 0
+  size: 1254, 1254
+  orig: 1254, 1254
+  offset: 0, 0
+  index: -1
+
+Symbol05-defense.png
+size: 1254,1254
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+defense
+  rotate: false
+  xy: 0, 0
+  size: 1254, 1254
+  orig: 1254, 1254
+  offset: 0, 0
+  index: -1
+
+Symbol05-punch.png
+size: 1254,1254
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+punch
+  rotate: false
+  xy: 0, 0
+  size: 1254, 1254
+  orig: 1254, 1254
+  offset: 0, 0
+  index: -1
+
+Symbol05-hit.png
+size: 1254,1254
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+hit
+  rotate: false
+  xy: 0, 0
+  size: 1254, 1254
+  orig: 1254, 1254
+  offset: 0, 0
+  index: -1

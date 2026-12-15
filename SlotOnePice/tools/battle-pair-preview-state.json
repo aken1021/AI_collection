@@ -1,0 +1,16 @@
+{
+  "scene": "assets/Game/Scene/Scene_Battle_M2_Symbol03.scene",
+  "sceneUuid": "8e700abe-85bc-4cdf-aab0-7bcbaf801787",
+  "previewController": "BattlePairPreview",
+  "nodes": {
+    "battleRoot": "1adPefTSFOAKzEqEhJS0Wk",
+    "leftSpine": "6fAWS4OK5D77plQ0q2/qTX",
+    "rightSpine": "09z/vkQvZPepheQUcvDjuU",
+    "controlsRoot": "famUiUL89EHa93wEyu50C7"
+  },
+  "skeletonData": {
+    "Symbol03": "820cfe4b-fd44-4980-bc19-38b17945c040",
+    "M2": "277089ad-2884-42d4-aeb6-16704cf0fc65"
+  },
+  "originalMainSceneRetained": true
+}

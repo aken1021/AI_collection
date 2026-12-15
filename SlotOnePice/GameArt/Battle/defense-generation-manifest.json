@@ -1,0 +1,17 @@
+{
+  "tool": "image_gen built-in",
+  "created": "2026-12-14",
+  "animation": "defend_hit",
+  "duration": 3,
+  "returnsTo": "battle_idle",
+  "trigger": "click fighter or BattleIdleController.playDefend(fighterNodeName)",
+  "fixedScale": true,
+  "artwork": {
+    "Symbol05": "Symbol05-defense.png",
+    "M1": "M1-defense.png"
+  },
+  "prompts": {
+    "Symbol05": "Edit this existing LEFT fighter game sprite into the SECOND ANIMATION POSE: BEING HIT, TWO-ARM DEFENSE. Preserve the exact same horned blond muscular pirate character Symbol05, same giant cream horns, golden hair, orange skin, turquoise spiral sash, skull belt and bare feet, identical glossy 3D chibi rendering. CRITICAL: keep strict SCREEN RIGHT facing side profile, one visible eye, eyes look right toward his opponent, never face the viewer. Raise BOTH forearms tightly in front of his face and chest, one fist near brow and the other near jaw, elbows tucked in, forearms forming a compact high crossed guard, chin tucked behind arms, shoulders hunched and knees braced as if blocking incoming hits from the right. Body recoils slightly to the LEFT but feet stay planted at the SAME positions and baseline. No wounds, no effects, no incoming fist, no other character. Keep the same canvas framing, same character size and proportions, horn tips stay about the same height as reference, full body visible. Transparent background, no ground, no text. This should be immediately recognizable as blocking with TWO raised arms, distinct from the original open boxing stance. Output only one full-body cutout sprite.",
+    "M1": "Edit this existing RIGHT fighter game sprite into the SECOND ANIMATION POSE: BEING HIT, TWO-ARM DEFENSE. Preserve the exact same chibi straw-hat black-haired pirate M1, same straw hat and red band, red vest, blue shorts, yellow sash, sandals, identical glossy 3D toy rendering and body proportions. CRITICAL: keep strict SCREEN LEFT facing side profile, one visible eye, eyes look left toward opponent, NEVER face the viewer. Raise BOTH forearms tightly in front of his face and chest, fists near brow and cheek, elbows tucked in, forearms forming a compact high crossed guard; chin tucked behind arms, shoulders hunched, knees braced as if blocking incoming hits from the LEFT. Facial expression clenched determined defense. Body recoils slightly to the RIGHT but feet stay planted at the EXACT same positions and baseline as reference. No wounds, no effects, no incoming fists, no other characters. Keep same canvas framing, same character size; hat stays about the same height, full body visible. Transparent background, no ground, no text. Two hands clearly visibly defending the face, distinct from original open boxing guard. Output only one full-body cutout sprite."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "mode": "built-in image_gen",
+  "designResolution": {
+    "width": 720,
+    "height": 1280
+  },
+  "referenceProject": "E:/Igaming/Slot_Client_WildFrontier",
+  "referenceSettings": "settings/v2/packages/project.json",
+  "assets": [
+    {
+      "key": "SeaBackground",
+      "filename": "SeaBackground.png",
+      "width": 720,
+      "height": 1280,
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: portrait mobile slot game sea background, exact target size 720 x 1280, 9:16 vertical composition. Premium polished colorful 3D cartoon pirate adventure slot game art. Rich warm polished brass and gold, warm amber timber, deep ocean navy and turquoise blue accents, clean sculpted rounded surfaces, crisp bevel highlights, warm upper-left key light, matching high-end chibi collectible character symbols. No text, no letters, no numbers, no watermark, no logo.  A beautiful sunny high-seas pirate-adventure backdrop viewed from the broad timber deck of a ship. Bright azure sky and soft rounded white clouds at the top, sparkling turquoise ocean and a low horizon in the upper third, subtle distant rocky islands only near far edges. Broad clean warm wooden deck begins around y=410 and fills the lower portion in gentle perspective. Visible restrained ship rails only at extreme left and right, keep all the central play area clear. Reserve upper area x=100..620 y=120..390 for two future chibi characters fighting, without painting any characters, enemies, silhouettes, weapons or effects. Lower central region x=60..660 y=400..1160 will be covered by a reel panel: keep it quiet and visually simple, deeper shaded amber timber, low contrast, no decorative focal subjects. Bottom 120 pixels similarly quiet for future UI. Full bleed illustration to all edges, opaque background, straight vertical phone composition, no slot reels, no frames, no UI, no text, no character, no treasure chest, no barrel blocking the play space. Balanced bright inviting seafaring mood and clear spatial depth.",
+      "output": "Background/SeaBackground.png"
+    },
+    {
+      "key": "ReelBase",
+      "filename": "ReelBase.png",
+      "width": 486,
+      "height": 648,
+      "transparent": false,
+      "prompt": "Use case: stylized-concept. Asset type: separate flat rectangular reel backing texture, target size 600 x 760 pixels (15:19 portrait). Premium polished colorful 3D cartoon pirate adventure slot game art. Rich warm polished brass and gold, warm amber timber, deep ocean navy and turquoise blue accents, clean sculpted rounded surfaces, crisp bevel highlights, warm upper-left key light, matching high-end chibi collectible character symbols. No text, no letters, no numbers, no watermark, no logo.  Produce ONLY an uninterrupted rectangular deep navy blue to teal inset backing surface for a pirate slot reel window. Straight-on orthographic view, no perspective. Fine subtle rich blue painted timber or enamel texture, gently lighter in center and darker near edges, very low contrast so colorful characters stand out. A restrained inner ambient blue glow, smooth and premium, with no recognizable object motifs. Entire canvas filled edge to edge by this opaque navy material. Absolutely no border, no outline, no frame, no dividers, no grid, no cells, no screws, no symbols, no characters, no badges, no text. This is just the dark underlay which will sit behind a separate ornate frame.",
+      "output": "Reel/ReelBase.png"
+    },
+    {
+      "key": "ReelFrame",
+      "filename": "ReelFrame.png",
+      "width": 600,
+      "height": 760,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: standalone transparent outer frame for a 3 column by 4 row slot reel panel. Target canvas 600 x 760 pixels, exact 15:19 portrait rectangle, centered and perfectly front-facing, no perspective. Premium polished colorful 3D cartoon pirate adventure slot game art. Rich warm polished brass and gold, warm amber timber, deep ocean navy and turquoise blue accents, clean sculpted rounded surfaces, crisp bevel highlights, warm upper-left key light, matching high-end chibi collectible character symbols. No text, no letters, no numbers, no watermark, no logo.  Create a premium narrow ornamental nautical frame ONLY, built from polished warm gold brass bevel trim on dark reddish amber ship timber, restrained rope detail along outer left and right rails and tiny riveted gold corner plates. Clean professionally sculpted game UI, matching colorful 3D pirate slot icons. Geometric requirement: OUTER rectangle spans the image; border is approximately 36px thick on left and right, 28px thick on top and bottom; the inner opening is a straight rectangular transparent cutout approximately 528px wide x 704px tall (3:4), positioned x=36 y=28. Full inner opening completely transparent with no solid fill or image. No crossbars, no internal grids, no dividers, no cells. All decorative parts stay within border rails and corners, do not intrude into inner opening. Broad opening takes nearly entire frame, simple clean straight inner edges and very slightly rounded outer corners. Outside frame must also be genuine transparent alpha, no backdrop, no ground shadow, no glow cloud. No skull, no animal, no ship, no banner, no title plaque, no letters. Standalone game UI sprite, border only.",
+      "output": "Reel/ReelFrame.png"
+    },
+    {
+      "key": "ReelCellFrame",
+      "filename": "ReelCellFrame.png",
+      "width": 162,
+      "height": 162,
+      "transparent": true,
+      "prompt": "Use case: stylized-concept. Asset type: single reusable square slot cell rim, final target size 176 x 176 pixels. Premium polished colorful 3D cartoon pirate adventure slot game art. Rich warm polished brass and gold, warm amber timber, deep ocean navy and turquoise blue accents, clean sculpted rounded surfaces, crisp bevel highlights, warm upper-left key light, matching high-end chibi collectible character symbols. No text, no letters, no numbers, no watermark, no logo.  Produce one perfectly square very thin frame surrounding a fully transparent square center. Straight-on orthographic UI sprite. Thin polished warm gold/brass outer hairline with a subtle dark ocean-blue inner bevel; premium nautical game UI, understated rather than ornate. Rim thickness only about 3 percent of image width on all four sides. Center opening completely transparent and fills about 94 percent width and height. Tiny rounded outer corner radius, crisp straight inner sides. Frame is centered, almost reaches all canvas edges, small safe transparent outer margin. No backing panel, no blue fill in the center, no texture in center, no icon, no character, no coin, no gem, no text, no letters, no glow beyond outer silhouette, no drop shadow, no extra objects, no multiple cells. One single thin square rim only. This sprite will be repeated 3 across and 4 down by Cocos Creator, so the four sides should have consistent thickness.",
+      "output": "Reel/ReelCellFrame.png"
+    }
+  ],
+  "frameCleanupPrompt": "Use case: background-extraction. Edit target: this standalone nautical slot outer frame. Preserve the existing warm gold corners, gold rivets, reddish timber rails and vertical rope details exactly in their current positions and proportions. Clean up ONLY the empty opening and background alpha. Remove EVERY stray red, yellow or white speck, haze, cloudy residue and colored fringe floating inside the rectangular opening. The inner opening must be uniform fully transparent alpha=0 right up to the straight inner gold edge, including all four inner corners. Likewise every pixel outside the outer frame should be genuinely transparent alpha=0. Only solid frame material and its narrow natural antialias edge may remain visible. No black or colored fill, no gradients or glow in the opening. Do not add any objects, ornamentation, text, grid or crossbars. Keep the original tall 15:19 rectangular proportions and straight-on perspective. Production-clean standalone transparent PNG UI frame.",
+  "layout": {
+    "coordinateConvention": "pixel positions measured from the top-left of the 720 x 1280 screen",
+    "battleArea": {
+      "x": 60,
+      "y": 110,
+      "width": 600,
+      "height": 270
+    },
+    "reelFrame": {
+      "x": 60,
+      "y": 392,
+      "width": 600,
+      "height": 760,
+      "cocosCanvasLocalCenter": {
+        "x": 0,
+        "y": -132
+      }
+    },
+    "reelWindow": {
+      "x": 117,
+      "y": 448,
+      "width": 486,
+      "height": 648,
+      "columns": 3,
+      "rows": 4,
+      "cellWidth": 162,
+      "cellHeight": 162
+    },
+    "symbolDisplay": {
+      "width": 150,
+      "height": 150
+    },
+    "bottomUIReserved": {
+      "x": 0,
+      "y": 1152,
+      "width": 720,
+      "height": 128
+    },
+    "layerOrder": [
+      "SeaBackground",
+      "ReelBase",
+      "Symbol sprites",
+      "ReelCellFrame repeated 3 x 4",
+      "ReelFrame"
+    ],
+    "note": "上方預留角色演出區；盤面為 3 輪 × 每輪 4 格。背景採等比例置中裁切輸出，其餘素材縮放至標示尺寸。高解析原稿位於 Originals。"
+  }
+}

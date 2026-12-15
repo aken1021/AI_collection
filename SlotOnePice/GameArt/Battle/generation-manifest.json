@@ -1,0 +1,29 @@
+{
+  "tool": "image_gen built-in",
+  "created": "2026-12-14",
+  "finalAssets": {
+    "Symbol05": "Symbol05-battle.png",
+    "M1": "M1-battle.png"
+  },
+  "prompts": {
+    "Symbol05-base": "Create ONE production-ready transparent full-body 2.5D chibi slot game character sprite, using the provided reference as the identity and style guide. Character: the horned blond muscular pirate Symbol05, same giant cream horns, flowing golden hair, orange tan skin, turquoise spiral sash, skull belt, ragged dark shorts, white wrist wraps and bare feet as reference. Change pose to a BATTLE READY DUEL STANCE facing SCREEN RIGHT at a strong three-quarter angle: stern angry focused eyes, mouth snarling, both fists raised protectively toward opponent on the right, bent knees in a stable fighting stance, full body and both horns fully visible. Keep the original glossy high-quality 3D toy rendering, soft golden rim lighting, bold silhouette. Serious combat readiness. Character centered, occupying 85 percent of a square canvas, generous transparent padding, isolated on genuine transparent background. No ground, no base, no shadow ellipse, no text, no logos, no props, no effects, no other characters. This is the LEFT fighter in a duel.",
+    "Symbol05-final": "Edit the reference fighter sprite. Preserve exact character design, coloring, glossy chibi 3D style, outfit, horns, blond hair, skull belt and full body. REQUIRED CHANGE: turn his ENTIRE head and torso to a STRICT RIGHT-FACING SIDE PROFILE. Nose points horizontally SCREEN RIGHT, gaze points SCREEN RIGHT, only ONE eye visible, right-facing silhouette with visible side ear. He must NOT face the camera or viewer at all. Two fists raised toward SCREEN RIGHT in guarded combat stance, knees bent, full body standing. Keep both feet, horns and hair completely within frame. This is the LEFT-side fighter facing the other character to his RIGHT. Genuine transparent background, no ground, no shadows, no text, no effects, one character only.",
+    "M1": "Create ONE production-ready transparent full-body 2.5D chibi slot game character sprite, using reference as character identity/style guide. Character M1: the black-haired straw-hat young pirate with straw hat/red hatband, red open sleeveless vest, blue cuffed shorts, yellow waist sash, and sandals. CRITICAL ORIENTATION: LEFT FACING STRICT SIDE PROFILE, nose points SCREEN LEFT, eyes look horizontally LEFT at the opponent, NOT at camera, no frontal face, no looking toward viewer. Show the ear and right side of head. Pose STANDING battle-ready with both fists raised in boxing guard toward SCREEN LEFT, bent knees, feet apart in stable grounded fighting stance, determined serious expression. No barrel, no sitting, no monkey, no coins. Keep reference glossy high-quality chibi 3D toy rendering, large head small body, soft golden rim lighting, rich saturated color, bold clear silhouette. Full entire body from straw hat to sandals visible, 85 percent of square canvas, centered with transparent padding. Isolated on genuine transparent background. No ground, no base, no shadow ellipse, no text, no effects, no other characters. This is the RIGHT fighter looking left toward the other fighter."
+  },
+  "spine": {
+    "version": "3.8.99",
+    "animation": "battle_idle",
+    "duration": 2.4,
+    "loop": true,
+    "fixedScale": true,
+    "startupController": "BattleIdleController",
+    "motionSampling": "Eased motion baked every 0.03s; no Bezier handle reinterpretation in preview",
+    "motion": "battle breathing using bone translation and rotation only; no entrance or scale animation",
+    "bones": 8,
+    "mesh": "weighted full-body mesh; original image bytes and alpha preserved",
+    "directions": {
+      "Symbol05": "right",
+      "M1": "left"
+    }
+  }
+}

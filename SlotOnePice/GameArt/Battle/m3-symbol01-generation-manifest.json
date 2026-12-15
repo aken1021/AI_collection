@@ -1,0 +1,103 @@
+{
+  "tool": "image_gen built-in",
+  "created": "2026-12-15",
+  "characters": {
+    "Symbol01": {
+      "side": "left",
+      "facing": "right",
+      "spine": "assets/Game/Spine/Battle/Symbol01/Symbol01.json",
+      "prefab": "assets/Game/Prefab/Battle/Symbol01_BattleSpine.prefab",
+      "images": [
+        "Symbol01-battle.png",
+        "Symbol01-defense.png",
+        "Symbol01-punch.png",
+        "Symbol01-hit.png"
+      ]
+    },
+    "M3": {
+      "side": "right",
+      "facing": "left",
+      "spine": "assets/Game/Spine/Battle/M3/M3.json",
+      "prefab": "assets/Game/Prefab/Battle/M3_BattleSpine.prefab",
+      "images": [
+        "M3-battle.png",
+        "M3-defense.png",
+        "M3-kick.png",
+        "M3-hit.png"
+      ],
+      "combat": "Raised knee during idle and hit, elevated shin/sole defense, extended flaming-foot kick. One support leg. No punch or arm block."
+    }
+  },
+  "imageDirectory": "GameArt/Battle",
+  "spine": {
+    "version": "3.8.99",
+    "fixedScale": true,
+    "battle_idle": {
+      "seconds": 2.4,
+      "loop": true
+    },
+    "defend_hit": {
+      "seconds": 3,
+      "next": "battle_idle"
+    },
+    "attack_punch": {
+      "character": "Symbol01",
+      "seconds": 1.2,
+      "next": "battle_idle"
+    },
+    "attack_kick": {
+      "character": "M3",
+      "seconds": 1.2,
+      "next": "battle_idle"
+    },
+    "hit_react": {
+      "seconds": 1.2,
+      "next": "battle_idle"
+    },
+    "motion": "Bone translation and rotation only; no entrance or scale animations. M3 has independent raised_leg balance motion.",
+    "footFlames": {
+      "bones": [
+        "flame_0",
+        "flame_1",
+        "flame_2"
+      ],
+      "parent": "raised_leg",
+      "cycleSeconds": 0.6,
+      "clips": [
+        "battle_idle",
+        "defend_hit",
+        "attack_kick",
+        "hit_react"
+      ],
+      "method": "Three phase-offset bone translations animate flame-colored vertices around each pose-specific shoe; source PNG bytes unchanged. No character scale animation.",
+      "independentFlameMotionPx": {
+        "battle_idle": 2.395,
+        "defend_hit": 2.774,
+        "attack_kick": 3.273,
+        "hit_react": 2.532
+      }
+    }
+  },
+  "previewScene": "assets/Game/Scene/Scene_Battle_M3_Symbol01.scene",
+  "previousPairsRetained": true,
+  "prompts": {
+    "m3Idle": "Create ONE production transparent full-body battle-ready sprite using image as identity/style reference. M3: blond side-swept hair covering one eye, curly eyebrow, black double-breasted suit with gold buttons, yellow shirt, black pants, black dress shoes, glossy premium 3D chibi toy proportions. CRITICAL STRICT SCREEN LEFT SIDE PROFILE, nose and gaze LEFT, one eye visible, never face viewer. RIGHT-side fighter. Keep ONE LEG LIFTED throughout: front thigh raised forward toward LEFT, knee bent high near waist, lower leg and black shoe lifted off the ground. Small controlled orange-red flame wraps the raised shoe as in reference. Other leg supports a stable martial arts balance, sole baseline at 95%. Arms relaxed in compact guard near ribs, hands are not attacking. Confident determined expression. Full hair, both feet and flames fully inside square canvas with 4% transparent padding. Head top at 4%, same head-to-body proportions as reference. Genuine transparent alpha, no floor, no shadow ellipse, no text, no other figures, no weapons, no large effects. This is a sustained raised-leg combat stance, NOT two feet on ground.",
+    "m3Defense": "Edit the M3 reference sprite into the requested next combat pose. Preserve EXACT blond hair, curly brow, black double-breasted suit, yellow shirt, black pants, black dress shoes, glossy 3D chibi proportions, LEFT facing side profile and one visible eye. Same square framing, head size and character height. Entire hair and both shoes and flames inside frame with transparent padding. One leg ALWAYS stays RAISED, never set both feet on the ground; only the other foot supports him at same baseline. Keep a compact orange-red flame around the lifted shoe. Do not attack or block with fists. Genuine transparent alpha, no text, no ground, no other figures. DEFENSE WITH LEG: raise bent front knee HIGH toward chest and put the shin diagonally upright in front of his torso, lifted black shoe toward SCREEN LEFT near chest height, sole angled toward incoming opponent to LEFT. This shin and shoe form a clear FOOT/LEG BLOCK between opponent and face/chest, body tucked behind lifted shin, elbows tucked back near ribs with relaxed hands. Brace against incoming impact from LEFT. Do not cross arms in front of face. Distinct higher knee and foot than idle. Maintain supporting shoe at baseline and same head height.",
+    "m3Attack": "Edit the M3 reference sprite into the requested next combat pose. Preserve EXACT blond hair, curly brow, black double-breasted suit, yellow shirt, black pants, black dress shoes, glossy 3D chibi proportions, LEFT facing side profile and one visible eye. Same square framing, head size and character height. Entire hair and both shoes and flames inside frame with transparent padding. One leg ALWAYS stays RAISED, never set both feet on the ground; only the other foot supports him at same baseline. Keep a compact orange-red flame around the lifted shoe. Do not attack or block with fists. Genuine transparent alpha, no text, no ground, no other figures. ATTACK WITH FOOT: extend the RAISED FRONT LEG into one strong HORIZONTAL SIDE KICK toward SCREEN LEFT at waist/chest height, black shoe and flaming toe point LEFT toward opponent. Hip-knee-ankle anatomically connected, clear extended leg, other knee slightly bent to balance. Torso leans back RIGHT slightly, hands tuck near ribs, absolutely no fist punch. Keep head near same position/height and FULL extended shoe INSIDE frame with at least5% padding LEFT. Do not enlarge or crop, compact leg reach to fit square. Preserve original head size and supporting foot baseline.",
+    "m3Hit": "Edit the M3 reference sprite into the requested next combat pose. Preserve EXACT blond hair, curly brow, black double-breasted suit, yellow shirt, black pants, black dress shoes, glossy 3D chibi proportions, LEFT facing side profile and one visible eye. Same square framing, head size and character height. Entire hair and both shoes and flames inside frame with transparent padding. One leg ALWAYS stays RAISED, never set both feet on the ground; only the other foot supports him at same baseline. Keep a compact orange-red flame around the lifted shoe. Do not attack or block with fists. Genuine transparent alpha, no text, no ground, no other figures. BEING HIT from SCREEN LEFT: body and head recoil backward RIGHT, eyes shut, painful grimace, chest exposed, arms loosen and fall apart LOW, no blocking. Keep the FRONT KNEE BENT AND RAISED off the ground even while recoiling, lifted flame shoe remains clearly airborne; only rear leg supports body. The raised leg drops slightly compared to idle but never touches ground. Do not turn this into another defense or kick. All body parts fit frame. No injury marks or blood.",
+    "symbol01Idle": "Create ONE full-body standing battle-ready sprite for Symbol01 using image as exact character identity/style reference: older man with short curly black hair, thin moustache/goatee, amber gold sunglasses, yellow gold pinstripe suit with vest and tie, white long admiral coat draped from shoulders, gold epaulettes, white dress shoes. Remove the chair completely; he is STANDING. Preserve premium glossy 3D chibi toy rendering, large head small body, gold and white palette. STRICT SCREEN RIGHT SIDE PROFILE, nose and gaze RIGHT at opponent, only one side of face visible, no camera-facing pose. LEFT-side fighter. Feet apart, knees slightly bent, both fists raised near chest in calm combat guard. No sitting, no chair, no folded/crossed legs, no coins, no powers or weapons. Full coat, shoes and head fully inside square image with at least 4% genuine transparent padding all sides. Hair top at 4%, soles at 95%, character about91% square height. Genuine transparent alpha, no ground, no text, no shadow ellipse, no other characters.",
+    "symbol01Defense": "Edit this Symbol01 full-body battle sprite. Preserve exact short curly black hair, moustache/goatee, amber sunglasses, yellow pinstripe suit/vest/tie, white coat with gold epaulettes, white buckled dress shoes, glossy 3D chibi identity. STRICT RIGHT FACING SIDE PROFILE, nose and gaze RIGHT, never camera. Same square framing, same head/body size and character height, hair and shoes at same positions vertically. Full coat/head/hands/shoes visible with at least4% transparent padding. Genuine transparent alpha, no chair, no ground, no text, no other people, no powers/effects. HIGH TWO-ARM BLOCK: BOTH forearms raised crossed compactly in front of face and chest, fists closed, chin tucked behind the arms, torso braces and leans slightly LEFT away from incoming kick from RIGHT. Knees braced. Clearly defending, no punch. White coat stays draped over shoulders.",
+    "symbol01Attack": "Edit this Symbol01 full-body battle sprite. Preserve exact short curly black hair, moustache/goatee, amber sunglasses, yellow pinstripe suit/vest/tie, white coat with gold epaulettes, white buckled dress shoes, glossy 3D chibi identity. STRICT RIGHT FACING SIDE PROFILE, nose and gaze RIGHT, never camera. Same square framing, same head/body size and character height, hair and shoes at same positions vertically. Full coat/head/hands/shoes visible with at least4% transparent padding. Genuine transparent alpha, no chair, no ground, no text, no other people, no powers/effects. STRAIGHT PUNCH ATTACK toward SCREEN RIGHT: extend ONE normal fist horizontally RIGHT at chest level, connected elbow/arm, torso rotates slightly forward RIGHT, other fist remains tucked near ribs in guard. Knees bend to drive forward. Full extended fist must fit within canvas with at least5% transparent padding on RIGHT; do not crop hand or coat. Same head size and foot baseline, no zoom.",
+    "symbol01Hit": "Edit this Symbol01 full-body battle sprite. Preserve exact short curly black hair, moustache/goatee, amber sunglasses, yellow pinstripe suit/vest/tie, white coat with gold epaulettes, white buckled dress shoes, glossy 3D chibi identity. STRICT RIGHT FACING SIDE PROFILE, nose and gaze RIGHT, never camera. Same square framing, same head/body size and character height, hair and shoes at same positions vertically. Full coat/head/hands/shoes visible with at least4% transparent padding. Genuine transparent alpha, no chair, no ground, no text, no other people, no powers/effects. BEING HIT from SCREEN RIGHT: chest and head arch backward LEFT, eyes squeezed beneath glasses, mouth open in painful grimace. BOTH arms knocked LOW AND APART, fingers open near waist, face/chest exposed, no crossed guard and no punch. Knees bend, stay standing, same shoe baseline and full character size. No blood or wounds. Coat flares subtly LEFT."
+  },
+  "validation": {
+    "nativeCocosPlayback": "All four clips on both characters loaded and returned to battle_idle. M3 played attack_kick. No browser console errors.",
+    "visual": "Freeze preview inspected idle raised knee, shin/sole guard, extended foot kick, and raised-leg hit recoil.",
+    "checks": [
+      "Spine geometry and scene references passed",
+      "Battle action and gameplay regression checks passed",
+      "TypeScript noEmit passed"
+    ],
+    "footFlames": "Cocos native runtime confirmed independent flame bone movement in all four clips (idle 2.058, guard 1.554, kick 2.101, hit 1.373 px across 0.06 seconds), all returned to idle; no console errors. Inspected all four shoe positions. Geometry checked every 0.03 seconds."
+  }
+}

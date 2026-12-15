@@ -1,0 +1,40 @@
+<div id="app">
+    <header class="toolbar">
+        <button id="btn-refresh">🔄 Scan Scene</button>
+        <span id="status">Drag spine asset here or click Scan Scene</span>
+    </header>
+    <div class="content">
+        <div class="spine-list" id="spine-list">
+            <div class="drop-zone" id="drop-zone">
+                <p>📂 Drop Spine here<br><small>(.json/.skel + .atlas + .png)<br>Right-click item to remove</small></p>
+            </div>
+        </div>
+        <div class="spine-detail" id="spine-detail">
+            <div id="canvas-container" style="position:relative">
+                <canvas id="spine-canvas" width="400" height="350"></canvas>
+                <div id="canvas-stats" style="position:absolute;top:4px;left:4px;font:11px monospace;color:#0f0;background:rgba(0,0,0,0.5);padding:2px 6px;pointer-events:none;white-space:pre;border-radius:3px"></div>
+            </div>
+            <div id="anim-panel">
+                <div class="detail-section">
+                    <h3>🎬 Animations <small style="font-weight:normal;opacity:0.7">Click=play | Ctrl+Click=add track | Right-click=remove track</small></h3>
+                    <div class="tag-list" id="anim-tags"></div>
+                </div>
+                <div class="detail-section">
+                    <h3>🎨 Skins</h3>
+                    <div class="tag-list" id="skin-tags"></div>
+                </div>
+                <div class="controls">
+                    <label><input type="checkbox" id="chk-loop" checked> Loop</label>
+                    <label>Speed:</label>
+                    <input type="range" id="rng-speed" min="0.1" max="3" step="0.1" value="1">
+                    <span id="speed-val">1.0x</span>
+                </div>
+                <div class="detail-section" id="track-info-section" style="margin-top:4px">
+                    <h3>📋 Tracks</h3>
+                    <div id="track-info" style="font-size:12px;color:#ccc;font-family:monospace;white-space:pre"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,17 @@
+{
+  "tool": "image_gen built-in",
+  "created": "2026-12-14",
+  "animation": "hit_react",
+  "duration": 1.2,
+  "returnsTo": "battle_idle",
+  "fixedScale": true,
+  "trigger": "BattleIdleController.playHit / playReceiveAttack(fighterName, true); gameplay chooses hit when HP decreases and defense when blocked",
+  "artwork": {
+    "Symbol05": "Symbol05-hit.png",
+    "M1": "M1-hit.png"
+  },
+  "prompts": {
+    "Symbol05": "Edit this LEFT fighter game sprite into the FOURTH ANIMATION KEY POSE: GETTING HIT BY A PUNCH FROM SCREEN RIGHT, clearly NOT BLOCKING. Preserve the exact same Symbol05 horned blond muscular pirate, same cream horns, golden hair, orange tan skin, turquoise sash, skull belt, ragged shorts, white wrist wraps and bare feet. Identical glossy chibi 3D rendering, head/body proportions, same character size, same square canvas framing. STRICT RIGHT-FACING SIDE PROFILE: nose and face still point to SCREEN RIGHT, never at viewer. Show a very clear impact reaction: upper body recoils and arches backward toward SCREEN LEFT, head jerks backward with chin lifted slightly, eyes squeezed shut, mouth open in a pained grimace. BOTH fists have been knocked DOWN and AWAY from the face, one near waist and one to side, chest and face exposed; absolutely NO raised defensive forearms or crossed guard. Knees bent and feet planted at the SAME baseline, balance visibly jolted but still standing. Keep horns, hair, hands and bare feet fully visible inside frame; keep overall height very close to reference, no zoom or scale change. No blood, no bruises, no wounds, no projectile or attacking character, no impact effects, no text. Isolated genuine TRANSPARENT background. One clean full-body game sprite cutout, reads immediately as taking damage rather than guarding.",
+    "M1": "Edit this RIGHT fighter game sprite into the FOURTH ANIMATION KEY POSE: GETTING HIT BY A PUNCH FROM SCREEN LEFT, clearly NOT BLOCKING. Preserve exact M1 black-haired straw-hat pirate character, straw hat with red band, red vest, blue cuffed shorts, yellow sash, sandals; identical glossy chibi 3D toy style and head/body proportions. Same character size, same square framing, original overall height, no zoom or scale change. STRICT LEFT-FACING SIDE PROFILE: nose and face point to SCREEN LEFT, never at viewer. Clear painful impact reaction: torso and head jerk backward toward SCREEN RIGHT, chest arches, chin tilts upward slightly, eyes squeeze shut and teeth clench or mouth opens in a pained grimace. BOTH hands knocked DOWN and AWAY from the face with arms thrown toward the sides, one at waist height, chest and face exposed; NO defensive crossed arms or raised guard. Knees bend, feet planted on EXACT same ground baseline, still standing and visibly staggered. Entire hat, both hands, both sandals visible inside canvas. No blood, no bruises, no wounds, no other character, no special effects, no incoming fist, no weapons, no text, no ground. Isolated genuine TRANSPARENT background. One clean full-body cutout game sprite, unmistakably taking damage instead of defending."
+  }
+}
